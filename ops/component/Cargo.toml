@@ -1,0 +1,15 @@
+[package]
+name = "catalog-ops"
+description = "WebAssembly component with the operations of the catalog module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+catalog-logic = { path = "../logic" }
+wit-bindgen = "0.63"
+serde_json = "1"
