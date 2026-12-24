@@ -79,7 +79,7 @@ fn check_values(id: &str, view: &Value) -> Result<(), String> {
     Ok(())
 }
 
-/// After a link to a base article (`{id}` is the variant).
+/// At the end of an order that linked a variant to its base article (`{id}` is the variant).
 pub fn check_variant(host: &dyn Host, params: &Value) -> Result<Value, String> {
     let host = &Cached::new(host);
     if let Some(id) = params["id"].as_str() {

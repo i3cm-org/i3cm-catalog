@@ -46,8 +46,9 @@ unit than its base article, a set that is also a part, an article with variants 
 negative prices, two prices of one list that begin on the same day, and a second preferred source of a
 part. A price list with prices and an article with variants cannot be deleted.
 
-Known limits: a price whose price list the caller cannot read counts as a normal price, so keep price
-lists where the prices are read. An article that is hidden cannot be changed until it is shown again.
+Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
+whose base article the caller cannot read shows only its own values, so keep them where they are read
+together. An article that is hidden cannot be changed until it is shown again.
 
 ## Profiles
 

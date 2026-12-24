@@ -307,6 +307,8 @@ pub fn price_of(host: &dyn Host, params: &Value) -> Result<Value, String> {
     let items = set_items(host, &a)?;
     if tax_class.is_null() && !items.is_empty() {
         out["items"] = shares(host, &a.id, &f, items, date, list)?;
+        // the shares are in hundredths and add up to this
+        out["price"]["amount"] = json!(cents_text(f.amount.cents()));
     }
     Ok(out)
 }

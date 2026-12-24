@@ -23,8 +23,8 @@ export const profiles: ProfileDef[] = [
 ];
 export const carriers: CarrierDef[] = [ { name: "system", profiles: ["system"] } ];
 export const filters: Record<string, FilterDef> = {
-  /** Articles that can still be chosen. */
-  active: { type: "catalog:Article", where: "active = true" },
+  /** Articles that can still be chosen: a variant only while its base article can. */
+  active: { type: "catalog:Article", where: "active = true and (variantOf.empty() or variantOf.active = true)" },
 };
 /**
  * Code in ops/. `articleData` gives an article as others use it, with the values a variant takes from
@@ -35,21 +35,22 @@ export const operations: OperationDef[] = [
   { name: "articleData", dataSource: true },
   { name: "priceOf", dataSource: true },
   { name: "checkArticles", hookOnly: true },
-  { name: "checkVariant", hookOnly: true },
+  { name: "checkVariant", hookOnly: true, impersonates: ["system"] },
   { name: "checkSources", hookOnly: true },
-  { name: "keepInUse", hookOnly: true },
+  { name: "keepInUse", hookOnly: true, impersonates: ["system"] },
 ];
 /**
  * The checks at the end of an order see its end state, as the module's account; a change of a price
  * or a set item reaches the product as `part`. They do not listen to links: an invoice that names
- * an article must not have the article checked. Links to a base article are checked on their own.
+ * an article must not have the article checked. Links to a base article are checked on their own, also
+ * on the end state. Every check reads as the module's account, so that what the caller cannot see counts.
  * `keepInUse` refuses to delete a price list with prices (they would turn into normal prices) and an
  * article with variants, because the kernel ends optional references when their target is deleted.
  */
 export const hooks: HookDef[] = [
   { type: "catalog:Article", phase: "transaction", on: ["create", "update", "attach", "detach"], op: "checkArticles" },
   { type: "catalog:Product", phase: "transaction", on: ["part"], op: "checkArticles" },
-  { type: "catalog:Article", on: "link", end: "variantOf", phase: "after", op: "checkVariant" },
+  { type: "catalog:Article", on: "link", end: "variantOf", phase: "commit", op: "checkVariant" },
   { type: "catalog:Source", phase: "transaction", on: ["create", "update", "attach", "link"], op: "checkSources" },
   { type: "catalog:Article", on: "delete", phase: "before", op: "keepInUse" },
   { type: "catalog:PriceList", on: "delete", phase: "before", op: "keepInUse" },

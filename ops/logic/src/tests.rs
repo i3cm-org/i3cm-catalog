@@ -449,6 +449,19 @@ fn a_set_with_a_tax_class_needs_no_prices_of_its_items() {
 }
 
 #[test]
+fn the_shares_add_up_to_the_price_given() {
+    let mut s = shop();
+    s.set(
+        "ps",
+        "amount",
+        json!({ "amount": "19.995", "currency": "EUR" }),
+    );
+    let p = s.price_on("pack", "2027-01-01", None).unwrap();
+    assert_eq!(p["price"]["amount"], "20.00");
+    assert_eq!(p["items"][0]["amount"]["amount"], "12.00");
+}
+
+#[test]
 fn a_set_has_a_price_of_its_own() {
     let mut s = shop();
     s.set("ps", "validFrom", json!("2028-01-01"));
