@@ -1,4 +1,4 @@
-import { ns, partOf, requires, requiresAll, indexed, searchable, unique, defaultView, iconWeight, Ref, Enum, LocalDate, Money, Decimal, Int, Text, Struct } from "@i3cm/lib";
+import { ns, partOf, requires, requiresAll, indexed, searchable, unique, defaultView, iconWeight, Ref, Enum, LocalDate, Money, Decimal, Int, Text } from "@i3cm/lib";
 import { Company } from "@i3cm/base";
 
 /**
@@ -29,8 +29,8 @@ export class Article {
   taxReason?: Enum<"exempt" | "outside">;
   @indexed active!: boolean;
   variantOf?: Ref<Article, "variants">;
-  /** What tells a variant from its siblings, e.g. size: L. */
-  features?: Struct<{ name: string; value: string }>[];
+  /** What tells a variant from its siblings, one "name: value" per entry, e.g. "size: L". */
+  features?: string[];
 }
 
 /** Attached to an article that is sold: it can have sales prices and subscription rules. A set is a

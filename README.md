@@ -25,7 +25,8 @@ stock, no tax rate and no ledger account: those belong to the modules for stock 
 can attach types of their own to it.
 
 A variant is an article of its own. It takes from its base article what it leaves empty: description,
-tax class with its reason, `stocked`, prices, and the subscription rules as a whole.
+tax class with its reason, `stocked`, prices, and the subscription rules as a whole. What tells it from
+its siblings stands in `features`, one line each, such as `size: L`.
 
 ## Operations
 

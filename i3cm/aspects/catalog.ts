@@ -8,9 +8,9 @@ export const articles = aspect("articles", {
     "catalog:Article": {
       attributes: {
         name: "name", number: "number", unit: "unit", unitCode: "unitCode", taxClass: "taxClass", taxReason: "taxReason",
-        active: "active", variantOf: "variantOf.name", description: "description",
+        active: "active", variantOf: "variantOf.name", features: "features", description: "description",
       },
-      tabs: { variants: { path: "variants", columns: { name: "name", number: "number", active: "active" } } },
+      tabs: { variants: { path: "variants", columns: { name: "name", features: "features", number: "number", active: "active" } } },
     },
   },
 });
@@ -21,7 +21,7 @@ export const products = aspect("products", {
   icons: { "catalog:Product": "product.svg" },
   nodes: {
     "catalog:Product": {
-      attributes: { name: "name", number: "number", unit: "unit", taxClass: "taxClass", active: "active" },
+      attributes: { name: "name", features: "features", number: "number", unit: "unit", taxClass: "taxClass", active: "active" },
       tabs: {
         prices: { path: "prices", columns: { amount: "amount", includesTax: "includesTax", validFrom: "validFrom", priceList: "priceList.name" } },
         setItems: { path: "setItems", columns: { article: "article.name", quantity: "quantity" } },
@@ -36,7 +36,7 @@ export const parts = aspect("parts", {
   icons: { "catalog:Part": "part.svg" },
   nodes: {
     "catalog:Part": {
-      attributes: { name: "name", number: "number", unit: "unit", stocked: "stocked", active: "active" },
+      attributes: { name: "name", features: "features", number: "number", unit: "unit", stocked: "stocked", active: "active" },
       tabs: { sources: { path: "sources", columns: { supplier: "supplier.name", supplierNumber: "supplierNumber", price: "price", preferred: "preferred" } } },
     },
   },
