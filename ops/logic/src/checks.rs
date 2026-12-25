@@ -50,6 +50,22 @@ fn check_values(id: &str, view: &Value) -> Result<(), String> {
             );
         }
     }
+    let feature = |f: &Value| {
+        f.as_str()
+            .and_then(|s| s.split_once(':'))
+            .is_some_and(|(name, value)| !name.trim().is_empty() && !value.trim().is_empty())
+    };
+    if let Some(bad) = attr(view, ARTICLE, "features")
+        .and_then(Value::as_array)
+        .and_then(|all| all.iter().find(|f| !feature(f)))
+    {
+        return refuse(
+            "catalog.bad_feature",
+            "a feature is written as name: value",
+            "Write one feature per line, such as \"size: L\".",
+            json!({ "id": id, "feature": bad }),
+        );
+    }
     if attr(view, ARTICLE, "taxReason").is_some() && text(view, ARTICLE, "taxClass") != Some("none")
     {
         return refuse(

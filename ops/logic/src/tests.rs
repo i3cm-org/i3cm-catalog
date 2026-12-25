@@ -543,6 +543,15 @@ fn names_and_subscription_rules() {
     let mut s = shop();
     s.set("shirt", "name", json!("  "));
     refused(s.check("shirt"), "catalog.value_blank");
+    let features = |f: Value| {
+        let mut s = shop();
+        s.set("shirt", "features", f);
+        s.check("shirt")
+    };
+    assert!(features(json!(["size: L", "ratio: 1:2"])).is_ok());
+    for bad in ["L", ": L", "size: "] {
+        refused(features(json!(["color: blue", bad])), "catalog.bad_feature");
+    }
     let rules = |r: Value| shop().attach("shirt", SUBSCRIPTION, r).check("shirt");
     assert!(
         rules(json!({ "interval": 1, "intervalUnit": "year", "notice": 3, "noticeUnit": "month" }))

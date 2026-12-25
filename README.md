@@ -45,13 +45,19 @@ Both only read and run with the rights of the caller. Other modules call them wi
 
 At the end of every order the module refuses, among others: variants of variants, a variant in another
 unit than its base article, a set that is also a part, an article with variants in a set or as a set,
-negative prices, two prices of one list that begin on the same day, and a second preferred source of a
-part. The kernel refuses to delete what something else still names, such as a price list with prices or
-an article with variants (`object.referenced`); switch an article off with `active` instead.
+negative prices, two prices of one list that begin on the same day, a second preferred source of a part,
+and a feature that is not written as `name: value`.
+
+What something else still names cannot be deleted, such as a price list with prices, an article with
+variants, sources or a place in a set, or a supplier with sources: the kernel answers
+`object.referenced`, and `integrity.violated` where only the type is to be taken off. Switch an article
+off with `active` instead.
 
 Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
 whose base article the caller cannot read shows only its own values, so keep them where they are read
 together. An article that is hidden cannot be changed until it is shown again.
+References of frozen objects do not stop a delete: if the price list of a frozen product is deleted, its
+price there counts as a normal price.
 
 ## Profiles
 
