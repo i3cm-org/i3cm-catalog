@@ -1,6 +1,6 @@
 import type { ProfileDef, OperationDef, HookDef, CarrierDef, FilterDef } from "@i3cm/lib";
 
-export const module = { name: "catalog", requires: ["base"], version: "0.1.0-alpha.1", minKernel: "0.13.0-alpha.2" };
+export const module = { name: "catalog", requires: ["base"], version: "0.1.0-alpha.1", minKernel: "0.13.0-alpha.3" };
 /** The room that holds articles, price lists and sources of supply. */
 export const rooms: string[] = ["catalog"];
 export const profiles: ProfileDef[] = [

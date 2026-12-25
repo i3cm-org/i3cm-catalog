@@ -5,7 +5,7 @@ Articles with their base unit, tax class, sales prices, sources of supply and su
 rules, as the common reference for modules such as invoicing, contracts, stock and
 procurement.
 
-Pre-release for kernel 0.13.0-alpha.2 or later; types and operations may still change before 0.1.0.
+Pre-release for kernel 0.13.0-alpha.3 or later; types and operations may still change before 0.1.0.
 
 ## Types
 
