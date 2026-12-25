@@ -198,6 +198,8 @@ fn splitting_keeps_the_total() {
     assert_eq!(split(1000, &w(&["1", "1", "1"])), Some(vec![334, 333, 333]));
     assert_eq!(split(0, &w(&["0", "0"])), Some(vec![0, 0]));
     assert_eq!(split(5, &w(&["0", "0"])), None);
+    assert_eq!(split(-100, &w(&["1", "1", "1"])), None);
+    assert_eq!(split(100, &w(&["2", "-1"])), None);
 }
 
 #[test]
@@ -494,12 +496,16 @@ fn variants_have_one_level_and_one_unit() {
     assert!(s.check("shirt").is_ok());
     refused(s.check("v"), "catalog.variant_nested");
     refused(
-        check_variant(&s, &json!({ "id": "w" })),
+        check_variant(&s, &s, &json!({ "id": "w" })),
         "catalog.variant_nested",
     );
     let mut s = Store::default();
     s.article("book", "reduced").variant("v", "book");
-    assert!(check_variant(&s, &json!({ "id": "v" })).is_ok());
+    assert!(check_variant(&s, &s, &json!({ "id": "v" })).is_ok());
+    // linked and deleted in one order: gone for both; what only the caller can read is refused
+    let gone = Store::default();
+    assert!(check_variant(&gone, &gone, &json!({ "id": "v" })).is_ok());
+    assert!(check_variant(&gone, &s, &json!({ "id": "v" })).is_err());
     s.set("v", "unit", json!("box"));
     refused(s.check("v"), "catalog.variant_unit");
     refused(s.check("book"), "catalog.variant_unit");
@@ -524,7 +530,7 @@ fn an_article_with_variants_stays_out_of_sets() {
     s.variant("l", "shirt");
     refused(s.check("pack"), "catalog.base_in_set");
     refused(
-        check_variant(&s, &json!({ "id": "l" })),
+        check_variant(&s, &s, &json!({ "id": "l" })),
         "catalog.base_in_set",
     );
     let mut s = shop();

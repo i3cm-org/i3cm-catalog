@@ -5,7 +5,7 @@ Articles with their base unit, tax class, sales prices, sources of supply and su
 rules, as the common reference for modules such as invoicing, contracts, stock and
 procurement.
 
-Work in progress for kernel 0.13; nothing has been released yet.
+Pre-release for kernel 0.13.0-alpha.2 or later; types and operations may still change before 0.1.0.
 
 ## Types
 
@@ -37,7 +37,8 @@ Both only read and run with the rights of the caller. Other modules call them wi
   price that began last holds. The article's own price in the list goes before its own normal price; a
   variant without either uses those of its base article. A set has a price of its own. If it names a tax
   class, it is taxed as one thing. If not, `items` splits its price over the parts in proportion to
-  their own prices, to the hundredth, so that each share can be taxed by its class.
+  their own prices, so that each share can be taxed by its class; the price and its shares are then
+  given in hundredths (19.995 as 20.00).
 
 ## Checks
 
@@ -48,7 +49,10 @@ part. A price list with prices and an article with variants cannot be deleted.
 
 Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
 whose base article the caller cannot read shows only its own values, so keep them where they are read
-together. An article that is hidden cannot be changed until it is shown again.
+together. An article that is hidden can be neither changed nor deleted until it is shown again. The
+checks read as the module's account, which does not see hidden objects: a hidden variant does not stop
+its base article from being deleted, nor does a price of a hidden product stop its price list; the
+variant is then an article without a base, and the price a normal price.
 
 ## Profiles
 

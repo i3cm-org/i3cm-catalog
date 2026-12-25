@@ -79,11 +79,18 @@ fn check_values(id: &str, view: &Value) -> Result<(), String> {
     Ok(())
 }
 
-/// At the end of an order that linked a variant to its base article (`{id}` is the variant).
-pub fn check_variant(host: &dyn Host, params: &Value) -> Result<Value, String> {
+/// At the end of an order that linked a variant to its base article (`{id}` is the variant). The
+/// kernel runs it also for a variant the same order deleted again: neither the module's account nor
+/// the caller can read that one, and there is nothing left to check.
+pub fn check_variant(host: &dyn Host, caller: &dyn Host, params: &Value) -> Result<Value, String> {
     let host = &Cached::new(host);
-    if let Some(id) = params["id"].as_str() {
-        check_family(host, id, &host.get(id)?)?;
+    let Some(id) = params["id"].as_str() else {
+        return Ok(Value::Null);
+    };
+    match host.get(id) {
+        Ok(view) => check_family(host, id, &view)?,
+        Err(_) if caller.get(id).is_err() => {}
+        Err(e) => return Err(e),
     }
     Ok(Value::Null)
 }

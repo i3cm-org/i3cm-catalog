@@ -58,10 +58,13 @@ pub fn cents_text(cents: i128) -> String {
     format!("{sign}{}.{:02}", c / 100, c % 100)
 }
 
-/// Splits `total` cents in proportion to `weights` (none negative); the parts add up to exactly
-/// `total`. Cents left over go to the largest remainders, the first of equals. None when every
-/// weight is zero but the total is not, or when the numbers are too large.
+/// Splits `total` cents in proportion to `weights`; the parts add up to exactly `total`. Cents left
+/// over go to the largest remainders, the first of equals. None when every weight is zero but the
+/// total is not, when a number is negative, or when the numbers are too large.
 pub fn split(total: i128, weights: &[Dec]) -> Option<Vec<i128>> {
+    if total < 0 || weights.iter().any(|w| *w < Dec::ZERO) {
+        return None;
+    }
     let sum: i128 = weights.iter().map(|w| w.0).sum();
     if sum == 0 {
         return (total == 0).then(|| vec![0; weights.len()]);

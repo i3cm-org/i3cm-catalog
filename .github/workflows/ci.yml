@@ -20,7 +20,7 @@ jobs:
       tag-runner: github
       rust-toolchain: stable
       typecat: true
-      kernel-ref: v0.13.0-alpha.1        # the kernel tag the module is built against
+      kernel-ref: v0.13.0-alpha.2        # the kernel tag the module is built against
       # the component crate only builds for wasm32-wasip2; the logic crate holds the tests
       test-command: cargo test --locked -p catalog-logic
       clippy-args: -p catalog-logic --all-targets -- -D warnings

@@ -53,7 +53,7 @@ impl Guest for Catalog {
             "articleData" => catalog_logic::article_data(&host, &params),
             "priceOf" => catalog_logic::price_of(&host, &params),
             "checkArticles" => catalog_logic::check_articles(&host, &params),
-            "checkVariant" => catalog_logic::check_variant(&system()?, &params),
+            "checkVariant" => catalog_logic::check_variant(&system()?, &host, &params),
             "keepInUse" => catalog_logic::keep_in_use(&system()?, &params),
             "checkSources" => catalog_logic::check_sources(&host, &params),
             other => Err(catalog_logic::error(
