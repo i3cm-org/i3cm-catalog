@@ -45,8 +45,8 @@ Both only read and run with the rights of the caller. Other modules call them wi
 
 At the end of every order the module refuses, among others: variants of variants, a variant in another
 unit than its base article, a set that is also a part, an article with variants in a set or as a set,
-negative prices, two prices of one list that begin on the same day, and a second preferred source of a
-part. A price list with prices and an article with variants cannot be deleted.
+negative prices, two prices of one list that begin on the same day, a second preferred source of a part,
+and a feature that is not written as `name: value`. A price list with prices and an article with variants cannot be deleted.
 
 Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
 whose base article the caller cannot read shows only its own values, so keep them where they are read
