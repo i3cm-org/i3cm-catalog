@@ -54,7 +54,6 @@ impl Guest for Catalog {
             "priceOf" => catalog_logic::price_of(&host, &params),
             "checkArticles" => catalog_logic::check_articles(&host, &params),
             "checkVariant" => catalog_logic::check_variant(&system()?, &host, &params),
-            "keepInUse" => catalog_logic::keep_in_use(&system()?, &params),
             "checkSources" => catalog_logic::check_sources(&host, &params),
             other => Err(catalog_logic::error(
                 "catalog.unknown_operation",

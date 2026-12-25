@@ -539,17 +539,6 @@ fn an_article_with_variants_stays_out_of_sets() {
 }
 
 #[test]
-fn what_others_depend_on_is_not_deleted() {
-    let mut s = shop();
-    let keep = |s: &Store, t: &str, id: &str| keep_in_use(s, &json!({ "type": t, "id": id }));
-    assert!(keep(&s, PRICE_LIST, "members").is_ok() && keep(&s, ARTICLE, "shirt").is_ok());
-    s.price("m", "shirt", "12.00", None, Some("members"))
-        .variant("l", "shirt");
-    refused(keep(&s, PRICE_LIST, "members"), "catalog.in_use");
-    refused(keep(&s, ARTICLE, "shirt"), "catalog.in_use");
-}
-
-#[test]
 fn names_and_subscription_rules() {
     let mut s = shop();
     s.set("shirt", "name", json!("  "));

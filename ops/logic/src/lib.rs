@@ -6,7 +6,7 @@ mod checks;
 pub mod decimal;
 mod read;
 
-pub use checks::{check_articles, check_sources, check_variant, keep_in_use};
+pub use checks::{check_articles, check_sources, check_variant};
 pub use read::{article_data, price_of};
 
 use serde_json::{Map, Value, json};

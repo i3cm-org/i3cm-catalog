@@ -5,7 +5,7 @@ Articles with their base unit, tax class, sales prices, sources of supply and su
 rules, as the common reference for modules such as invoicing, contracts, stock and
 procurement.
 
-Pre-release for kernel 0.13.0-alpha.3 or later; types and operations may still change before 0.1.0.
+Pre-release for kernel 0.13.0-beta.1 or later; types and operations may still change before 0.1.0.
 
 ## Types
 
@@ -46,14 +46,12 @@ Both only read and run with the rights of the caller. Other modules call them wi
 At the end of every order the module refuses, among others: variants of variants, a variant in another
 unit than its base article, a set that is also a part, an article with variants in a set or as a set,
 negative prices, two prices of one list that begin on the same day, and a second preferred source of a
-part. A price list with prices and an article with variants cannot be deleted.
+part. The kernel refuses to delete what something else still names, such as a price list with prices or
+an article with variants (`object.referenced`); switch an article off with `active` instead.
 
 Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
 whose base article the caller cannot read shows only its own values, so keep them where they are read
-together. An article that is hidden can be neither changed nor deleted until it is shown again. The
-checks read as the module's account, which does not see hidden objects: a hidden variant does not stop
-its base article from being deleted, nor does a price of a hidden product stop its price list; the
-variant is then an article without a base, and the price a normal price.
+together. An article that is hidden cannot be changed until it is shown again.
 
 ## Profiles
 

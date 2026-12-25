@@ -1,6 +1,6 @@
 import type { ProfileDef, OperationDef, HookDef, CarrierDef, FilterDef } from "@i3cm/lib";
 
-export const module = { name: "catalog", requires: ["base"], version: "0.1.0-alpha.1", minKernel: "0.13.0-alpha.3" };
+export const module = { name: "catalog", requires: ["base"], version: "0.1.0-alpha.1", minKernel: "0.13.0-beta.1" };
 /** The room that holds articles, price lists and sources of supply. */
 export const rooms: string[] = ["catalog"];
 export const profiles: ProfileDef[] = [
@@ -37,21 +37,17 @@ export const operations: OperationDef[] = [
   { name: "checkArticles", hookOnly: true },
   { name: "checkVariant", hookOnly: true, impersonates: ["system"] },
   { name: "checkSources", hookOnly: true },
-  { name: "keepInUse", hookOnly: true, impersonates: ["system"] },
 ];
 /**
  * The checks at the end of an order see its end state, as the module's account; a change of a price
  * or a set item reaches the product as `part`. They do not listen to links: an invoice that names
  * an article must not have the article checked. Links to a base article are checked on their own, also
  * on the end state. Every check reads as the module's account, so that what the caller cannot see counts.
- * `keepInUse` refuses to delete a price list with prices (they would turn into normal prices) and an
- * article with variants, because the kernel ends optional references when their target is deleted.
+ * What others still point at, such as a price list with prices, the kernel does not delete.
  */
 export const hooks: HookDef[] = [
   { type: "catalog:Article", phase: "transaction", on: ["create", "update", "attach", "detach"], op: "checkArticles" },
   { type: "catalog:Product", phase: "transaction", on: ["part"], op: "checkArticles" },
   { type: "catalog:Article", on: "link", end: "variantOf", phase: "commit", op: "checkVariant" },
   { type: "catalog:Source", phase: "transaction", on: ["create", "update", "attach", "link"], op: "checkSources" },
-  { type: "catalog:Article", on: "delete", phase: "before", op: "keepInUse" },
-  { type: "catalog:PriceList", on: "delete", phase: "before", op: "keepInUse" },
 ];

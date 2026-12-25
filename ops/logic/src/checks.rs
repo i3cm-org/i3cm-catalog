@@ -3,8 +3,8 @@
 
 use crate::decimal::Dec;
 use crate::{
-    ARTICLE, Cached, Host, PART, PRICE, PRICE_LIST, SET_ITEM, SOURCE, SUBSCRIPTION, attr, end_of,
-    error, first, part, text,
+    ARTICLE, Cached, Host, PART, PRICE, SET_ITEM, SOURCE, SUBSCRIPTION, attr, end_of, error, first,
+    part, text,
 };
 use serde_json::{Value, json};
 use std::collections::HashSet;
@@ -295,29 +295,4 @@ fn check_preferred(host: &dyn Host, id: &str, view: &Value) -> Result<(), String
         }
     }
     Ok(())
-}
-
-/// Before an article or a price list is deleted (`{type, id}`).
-pub fn keep_in_use(host: &dyn Host, params: &Value) -> Result<Value, String> {
-    let (end, hint) = match params["type"].as_str() {
-        Some(ARTICLE) => (
-            "variants",
-            "Delete the variants first, or switch the article off with active.",
-        ),
-        Some(PRICE_LIST) => ("listPrices", "Delete the prices of the list first."),
-        _ => return Ok(Value::Null),
-    };
-    // a detach of the type runs the hook as well
-    let Some(id) = params["id"].as_str() else {
-        return Ok(Value::Null);
-    };
-    if !end_of(host, &host.get(id)?, id, end)?.is_empty() {
-        refuse(
-            "catalog.in_use",
-            "other objects of the catalogue still depend on this one",
-            hint,
-            json!({ "id": id, "end": end }),
-        )?;
-    }
-    Ok(Value::Null)
 }
