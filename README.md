@@ -53,6 +53,9 @@ variants, sources or a place in a set, or a supplier with sources: the kernel an
 `object.referenced`, and `integrity.violated` where only the type is to be taken off. Switch an article
 off with `active` instead.
 
+A clone of an article (`{"op": "clone"}`) takes its prices and set items along, but not its number, its
+variants or its sources. The checks above hold for clones too.
+
 Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
 whose base article the caller cannot read shows only its own values, so keep them where they are read
 together. An article that is hidden cannot be changed until it is shown again.
