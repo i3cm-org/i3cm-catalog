@@ -549,7 +549,8 @@ fn names_and_subscription_rules() {
         s.check("shirt")
     };
     assert!(features(json!(["size: L", "ratio: 1:2"])).is_ok());
-    for bad in ["L", ": L", "size: "] {
+    assert!(features(json!([])).is_ok());
+    for bad in ["L", ": L", "size: ", "", "size: L\ncolor: red"] {
         refused(features(json!(["color: blue", bad])), "catalog.bad_feature");
     }
     let rules = |r: Value| shop().attach("shirt", SUBSCRIPTION, r).check("shirt");

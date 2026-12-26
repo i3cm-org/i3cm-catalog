@@ -52,6 +52,7 @@ fn check_values(id: &str, view: &Value) -> Result<(), String> {
     }
     let feature = |f: &Value| {
         f.as_str()
+            .filter(|s| !s.contains('\n'))
             .and_then(|s| s.split_once(':'))
             .is_some_and(|(name, value)| !name.trim().is_empty() && !value.trim().is_empty())
     };
