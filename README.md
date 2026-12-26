@@ -55,7 +55,7 @@ off with `active` instead.
 
 A clone of an article (`{"op": "clone"}`) takes its prices and set items along, but not its number, its
 variants or its sources. The checks above hold for clones too. A clone names its original
-(`clonedFrom`), which therefore cannot be deleted while the clone does.
+(`clonedFrom`), which therefore cannot be deleted while the clone exists.
 
 Known limits: a price whose price list the caller cannot read counts as a normal price, and a variant
 whose base article the caller cannot read shows only its own values, so keep them where they are read
